@@ -238,7 +238,7 @@ public class SunshineHost {
           }
         }
       }
-    } catch (SecurityException | RuntimeException e) {
+    } catch (RuntimeException e) {
       Log.w(TAG, "Failed to query ConnectivityManager addresses", e);
     }
 

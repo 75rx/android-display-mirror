@@ -39,7 +39,7 @@ android {
         includeInBundle = false
     }
 
-    if (localProps.containsKey("storeFile")) {
+    if (localProps.getProperty("storeFile")) {
         signingConfigs {
             release {
                 storeFile = file(localProps.getProperty('storeFile'))
@@ -54,9 +54,9 @@ android {
         release {
             minifyEnabled = true
             shrinkResources = true
-            if (localProps.containsKey("storeFile")) {
-                signingConfig = signingConfigs.release
-            }
+            signingConfig = localProps.getProperty("storeFile")
+                ? signingConfigs.release
+                : signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
